@@ -1,0 +1,21 @@
+{
+  "name": "mailwoman",
+  "version": "1.0.0",
+  "description": "Official Agent Skills for integrating Mailwoman — self-hosted neural address parsing, geocoding, formatting, and OGC APIs.",
+  "author": {
+    "name": "Teffen Ellis",
+    "email": "hello@sister.software"
+  },
+  "homepage": "https://mailwoman.post",
+  "repository": "https://github.com/mailwoman/skills",
+  "license": "MIT",
+  "keywords": [
+    "mailwoman",
+    "geocoding",
+    "address-parsing",
+    "ogc-api",
+    "dggs",
+    "gis",
+    "postal-standards"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "mailwoman-skills",
+  "owner": {
+    "name": "Teffen Ellis",
+    "email": "hello@sister.software"
+  },
+  "metadata": {
+    "description": "Official Agent Skills for integrating Mailwoman — self-hosted neural address parsing, geocoding, formatting, and OGC APIs.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "mailwoman",
+      "description": "Agent skills for Mailwoman address parsing, geocoding, self-hosting, OGC APIs, and postal standards.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Teffen Ellis",
+        "email": "hello@sister.software"
+      },
+      "homepage": "https://mailwoman.post",
+      "repository": "https://github.com/mailwoman/skills",
+      "license": "MIT",
+      "source": "./",
+      "category": "development",
+      "keywords": [
+        "mailwoman",
+        "geocoding",
+        "address-parsing",
+        "ogc-api",
+        "dggs",
+        "gis",
+        "postal-standards"
+      ]
+    }
+  ]
+}
