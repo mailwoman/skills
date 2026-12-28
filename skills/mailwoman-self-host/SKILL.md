@@ -18,8 +18,8 @@ Two multi-arch (`linux/amd64`, `linux/arm64`) image variants are published per r
 
 | Image Tag | Base | UID:GID | Entrypoint |
 | --- | --- | --- | --- |
-| `ghcr.io/sister-software/mailwoman:13.1.0` | `node:24-slim` | `1000:1000` (`node`) | Default shell/Node |
-| `ghcr.io/sister-software/mailwoman:13.1.0-distroless` | `gcr.io/distroless/nodejs24-debian13:nonroot` | `65532:65532` | `/nodejs/bin/node` (no shell or package manager) |
+| `ghcr.io/sister-software/mailwoman:14.0.1` | `node:24-slim` | `1000:1000` (`node`) | Default shell/Node |
+| `ghcr.io/sister-software/mailwoman:14.0.1-distroless` | `gcr.io/distroless/nodejs24-debian13:nonroot` | `65532:65532` | `/nodejs/bin/node` (no shell or package manager) |
 
 ### Stage Data and Run Hardened Distroless
 
@@ -35,7 +35,7 @@ chmod -R a+rX ./mailwoman-data
 docker run -d --name mailwoman -p 127.0.0.1:9895:9895 \
   --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
   -v "$PWD/mailwoman-data:/data:ro" \
-  ghcr.io/sister-software/mailwoman:13.1.0-distroless
+  ghcr.io/sister-software/mailwoman:14.0.1-distroless
 ```
 
 - **Distroless health check:** Because `-distroless` has no `curl` or shell, use Node's built-in `fetch`:
@@ -53,7 +53,7 @@ Install from the OCI chart registry (defaults to parse-only mode with Kubernetes
 
 ```sh
 helm upgrade --install mailwoman oci://ghcr.io/mailwoman/charts/mailwoman \
-  --version 0.2.0 \
+  --version 0.3.1 \
   --namespace mailwoman \
   --create-namespace \
   --wait
@@ -77,7 +77,7 @@ env:
 
 ```sh
 helm upgrade --install mailwoman oci://ghcr.io/mailwoman/charts/mailwoman \
-  --version 0.2.0 \
+  --version 0.3.1 \
   --namespace mailwoman \
   -f values-geocoding.yaml \
   --wait
@@ -88,9 +88,9 @@ helm upgrade --install mailwoman oci://ghcr.io/mailwoman/charts/mailwoman \
 The `mailwoman/cloud-deploy` repository maintains production-hardened templates targeting port `9895`, `/health`, read-only `/data`, and offline `MAILWOMAN_LICENSE_KEY` (`mwl1`) injection with zero outbound phone-home:
 
 - **AWS CloudFormation:** `aws/cloudformation/mailwoman-ecs-fargate.yaml` (ECS Fargate `X86_64` / `ARM64`, ALB `/health`, optional EFS `/data:ro`, Secrets Manager license key).
-- **Terraform:** `aws/terraform/ecs-fargate/` (ECS Fargate) and `aws/terraform/eks-helm/` (EKS + OCI Helm chart `0.2.0`).
+- **Terraform:** `aws/terraform/ecs-fargate/` (ECS Fargate) and `aws/terraform/eks-helm/` (EKS + OCI Helm chart `0.3.1`).
 - **Cloud Marketplace BYOL blueprints:** `aws-marketplace/`, `gcp-marketplace/`, and `azure-marketplace/`.
-- **Render:** `render.yaml` Blueprint deploying `ghcr.io/sister-software/mailwoman:13.1.0-distroless` on port `9895`.
+- **Render:** `render.yaml` Blueprint deploying `ghcr.io/sister-software/mailwoman:14.0.1-distroless` on port `9895`.
 - **Fly.io:** `fly/fly.toml` (`fly launch --copy-config --no-deploy`, attach a `/data` volume, `fly deploy`).
 - **Portainer (App Templates v3):** Point **Settings -> App Templates** to `https://raw.githubusercontent.com/mailwoman/cloud-deploy/main/portainer/templates.json`.
 

@@ -5,7 +5,7 @@
     "email": "hello@sister.software"
   },
   "metadata": {
-    "description": "Official Agent Skills for integrating Mailwoman — self-hosted neural address parsing, geocoding, formatting, and OGC APIs.",
+    "description": "Official Agent Skills for integrating Mailwoman — the offline address intelligence platform for parsing, geocoding, record matching, and OGC APIs.",
     "version": "1.0.0"
   },
   "plugins": [

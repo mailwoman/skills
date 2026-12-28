@@ -1,6 +1,6 @@
 # Mailwoman Agent Skills
 
-Official Agent Skills for integrating [Mailwoman](https://mailwoman.post) — a self-hosted, offline neural postal-address parser, geocoder, formatter, and OGC API server.
+Official Agent Skills for integrating [Mailwoman](https://mailwoman.post) — the offline address intelligence platform for parsing, geocoding, record matching, and OGC APIs.
 
 Compatible with [skills.sh](https://skills.sh) (`vercel-labs/skills`), Claude Code plugins, Cursor plugins, Codex, and Antigravity.
 
@@ -9,7 +9,7 @@ Compatible with [skills.sh](https://skills.sh) (`vercel-labs/skills`), Claude Co
 | Skill | Focus | File |
 | --- | --- | --- |
 | `mailwoman-parse-and-geocode` | CLI, Node/TypeScript SDK (`mailwoman`), Python & Rust `mailwoman-client`, HTTP API (port `9895`), MapLibre control (`@mailwoman/maplibre-geocoder`), and key gotchas | [SKILL.md](./skills/mailwoman-parse-and-geocode/SKILL.md) |
-| `mailwoman-self-host` | Docker/Podman (`:13.1.0-distroless`, UID `65532`), Helm (`0.2.0`), CloudFormation, Terraform, Render, Fly.io, Portainer, DuckDB, PostGIS, QGIS, and `@mailwoman/mcp` | [SKILL.md](./skills/mailwoman-self-host/SKILL.md) |
+| `mailwoman-self-host` | Docker/Podman (`:14.0.1-distroless`, UID `65532`), Helm (`0.3.1`), CloudFormation, Terraform, Render, Fly.io, Portainer, DuckDB, PostGIS, QGIS, and `@mailwoman/mcp` | [SKILL.md](./skills/mailwoman-self-host/SKILL.md) |
 | `mailwoman-ogc-and-standards` | OGC API Common, Features Part 1, Search, and DGGS Part 1 (`h3`, `spatial-id-v1.2`, `plus-codes`, `digipin`), ISO 19160-3 register QA, and USPS Pub 28 / AFNOR / DIN 5008 / UPU S42 | [SKILL.md](./skills/mailwoman-ogc-and-standards/SKILL.md) |
 
 ## Installation
