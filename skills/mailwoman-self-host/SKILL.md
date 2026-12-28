@@ -1,6 +1,6 @@
 ---
 name: mailwoman-self-host
-description: Self-host and integrate Mailwoman across Docker/Podman containers, Kubernetes Helm, CloudFormation, Terraform, Render, Fly.io, Portainer, DuckDB, PostgreSQL/PostGIS, QGIS, and the stdio MCP server. Use when deploying Mailwoman infrastructure or wiring local database, GIS, or AI agent integrations.
+description: Self-host and integrate Mailwoman across Docker/Podman containers, Kubernetes Helm, CloudFormation, Terraform, Render, Fly.io, Portainer, TrueNAS SCALE, DuckDB, PostgreSQL/PostGIS, QGIS, the stdio MCP server, Dify, and n8n. Use when deploying Mailwoman infrastructure or wiring local database, GIS, workflow, or AI agent integrations.
 license: MIT
 compatibility: Requires Docker/Podman (linux/amd64 or linux/arm64), Helm 3, Kubernetes, DuckDB >=1.2, PostgreSQL 14-18, QGIS >=3.34, or an MCP-compatible client depending on the chosen target.
 metadata:
@@ -18,7 +18,7 @@ Two multi-arch (`linux/amd64`, `linux/arm64`) image variants are published per r
 
 | Image Tag | Base | UID:GID | Entrypoint |
 | --- | --- | --- | --- |
-| `ghcr.io/sister-software/mailwoman:14.0.1` | `node:24-slim` | `1000:1000` (`node`) | Default shell/Node |
+| `ghcr.io/sister-software/mailwoman:14.0.1` (`:latest`) | `node:24-slim` | `1000:1000` (`node`) | Default shell/Node |
 | `ghcr.io/sister-software/mailwoman:14.0.1-distroless` | `gcr.io/distroless/nodejs24-debian13:nonroot` | `65532:65532` | `/nodejs/bin/node` (no shell or package manager) |
 
 ### Stage Data and Run Hardened Distroless
@@ -38,6 +38,7 @@ docker run -d --name mailwoman -p 127.0.0.1:9895:9895 \
   ghcr.io/sister-software/mailwoman:14.0.1-distroless
 ```
 
+- **Bind address and port:** Configure the HTTP listener with `MAILWOMAN_HOST` (default `::`) and `MAILWOMAN_PORT` (default `9895`).
 - **Distroless health check:** Because `-distroless` has no `curl` or shell, use Node's built-in `fetch`:
   ```json
   ["/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:9895/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
@@ -47,9 +48,9 @@ docker run -d --name mailwoman -p 127.0.0.1:9895:9895 \
 - **SQLite `:ro` journal mode:** Published bundles use rollback journal mode so `/data:ro` works cleanly. Custom SQLite files left in WAL mode need a writable `-shm` file and silently fall back to coarser tiers when mounted `:ro`; convert custom DBs to rollback journal mode before mounting read-only.
 - **Sizing & supply chain:** Budget ~400–600 MB baseline RAM per worker. Verify signatures with `cosign verify` against the `sister-software/mailwoman` `docker-publish.yml` OIDC identity, and mirror into air-gapped registries by digest with `oras copy --recursive` or `skopeo copy --all --preserve-digests`.
 
-## 2. Kubernetes Helm (`mailwoman/helm-charts`)
+## 2. Kubernetes Helm (`mailwoman/helm-charts`, Artifact Hub)
 
-Install from the OCI chart registry (defaults to parse-only mode with Kubernetes `restricted` Pod Security Standard compliance):
+Install from the OCI chart registry (indexed on Artifact Hub; defaults to parse-only mode with Kubernetes `restricted` Pod Security Standard compliance):
 
 ```sh
 helm upgrade --install mailwoman oci://ghcr.io/mailwoman/charts/mailwoman \
@@ -93,8 +94,9 @@ The `mailwoman/cloud-deploy` repository maintains production-hardened templates 
 - **Render:** `render.yaml` Blueprint deploying `ghcr.io/sister-software/mailwoman:14.0.1-distroless` on port `9895`.
 - **Fly.io:** `fly/fly.toml` (`fly launch --copy-config --no-deploy`, attach a `/data` volume, `fly deploy`).
 - **Portainer (App Templates v3):** Point **Settings -> App Templates** to `https://raw.githubusercontent.com/mailwoman/cloud-deploy/main/portainer/templates.json`.
+- **TrueNAS SCALE Community Apps:** Install directly from the [TrueNAS Apps catalog](https://apps.truenas.com/catalog/mailwoman_community/).
 
-## 4. DuckDB (`github.com/mailwoman/duckdb-mailwoman`)
+## 4. DuckDB ([Community Extension](https://duckdb.org/community_extensions/extensions/mailwoman.html), `github.com/mailwoman/duckdb-mailwoman`)
 
 Pure-Rust DuckDB C-API extension (`C_STRUCT` ABI `v1.2.0`) running `mailwoman-parse` in-process over SQL tables and GeoParquet (native OS builds only; browser DuckDB-Wasm is unsupported because browsers cannot load local 22+ MB `MWN1` weights):
 
@@ -145,9 +147,9 @@ Install **Mailwoman Address Geocoder** from the QGIS Plugins Repository (QGIS 3.
 - **Remote mode:** Connects to your team's Mailwoman server using `QgsAuthManager` credentials or a Bearer token (do not point QGIS at `api.mailwoman.post`, which returns HTTP `403` to desktop clients).
 - **Tools included:** Search & Inspect panel, click-to-reverse-geocode tool (`GET /reverse`), `mw ` Locator bar filter (`Ctrl+K`), and four streaming Processing algorithms under **Mailwoman -> Addresses** (`Geocode addresses`, `Parse addresses into components`, `Reverse geocode points`, `Format and canonicalize addresses`).
 
-## 7. Local MCP Server (`@mailwoman/mcp`)
+## 7. Local MCP Server (`@mailwoman/mcp`, Official MCP Registry `post.mailwoman/mailwoman`)
 
-Expose offline Mailwoman tools to Claude Code, Cursor, Codex CLI, or Claude Desktop over stdio:
+Expose offline Mailwoman tools to Claude Code, Cursor, Codex CLI, or Claude Desktop over stdio (published in the Official MCP Registry as `post.mailwoman/mailwoman`):
 
 ```sh
 npm install mailwoman @mailwoman/mcp
@@ -182,3 +184,8 @@ Default read-only tools (`readOnlyHint: true`, `openWorldHint: false`):
 7. `mailwoman_layer_manifest` — inspects provenance and coverage metadata from a layer SQLite file.
 
 Pass `--telecom` in `args` to additionally enable the four US FCC broadband/filer tools.
+
+## 8. Workflow Platforms (Dify and n8n)
+
+- **Dify Marketplace (`mailwoman/dify-plugin-mailwoman`):** Install the Mailwoman tool plugin from the Dify Marketplace and point it at your `mailwoman serve` URL.
+- **n8n Community Node (`mailwoman/n8n-nodes-mailwoman`):** Install the Mailwoman community node in n8n to parse, geocode, reverse geocode, format, and standardize addresses against your self-hosted instance.

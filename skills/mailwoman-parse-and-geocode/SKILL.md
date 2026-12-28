@@ -21,6 +21,12 @@ npm install mailwoman
 npx mailwoman doctor
 ```
 
+On macOS or Linux, you can also install via Homebrew:
+
+```sh
+brew tap mailwoman/tap && brew install mailwoman
+```
+
 `mailwoman doctor` checks model weights, Node runtime, ONNX/native runner, `MAILWOMAN_DATA_ROOT`, admin gazetteer, POI layer, and locale overlays, printing a `fix:` command for each missing data layer. Exit status `0` means core parsing works even if geographic data layers are absent.
 
 ```sh
@@ -67,7 +73,7 @@ const nodes = flattenTreeNodes(tree)
 
 ## 3. Native HTTP API (`mailwoman serve`, Port `9895`)
 
-Start `mailwoman serve --port 9895` (or run the container image). Fetch `GET /openapi.json` from a running instance for its exact OpenAPI 3.1 schema.
+Start `mailwoman serve --port 9895` or run `ghcr.io/sister-software/mailwoman:14.0.1-distroless` (`:latest` for the slim image). Configure the listener with `MAILWOMAN_HOST` (default `::`) and `MAILWOMAN_PORT` (default `9895`). Fetch `GET /openapi.json` from a running instance for its exact OpenAPI 3.1 schema.
 
 | Method & Path | Purpose | Key Input | Notes |
 | --- | --- | --- | --- |
